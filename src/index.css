@@ -11,6 +11,13 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* color tokens */
+  --color-primary: #ddd;
+
+  /* spacing tokens */
+  --spacing-md: 16px;
+  --spacing-sm: 8px;
 }
 
 a {

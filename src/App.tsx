@@ -1,36 +1,37 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
+import { useEffect, useState } from "react";
 import "./App.css";
+import { useUserStore } from "./features/users/store/userStore";
+import UserTableComponent, {
+  type Column,
+} from "./features/users/ui/UserTableComponent";
+import { UserDialog } from "./features/users/ui/UserDialog";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const users = useUserStore((state) => state.users);
+  const [open, setOpen] = useState(false);
+  const fetchUsers = useUserStore((state) => state.fetch);
+
+  useEffect(() => {
+    fetchUsers();
+  }, [fetchUsers]);
+
+  const columns: Column[] = ["id", "name", "email", "gender", "status"].map(
+    (column) => {
+      return {
+        key: column,
+        header: column.toUpperCase(),
+        accessor: column,
+      };
+    },
+  );
 
   return (
     <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <button>Ver Formulario</button>
+      <UserTableComponent data={users} columns={columns} />
+      <UserDialog>
+        <UserForm />
+      </UserDialog>
     </>
   );
 }
